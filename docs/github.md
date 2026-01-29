@@ -54,14 +54,73 @@ Here is a brief description of the development workflow:
    ```
 10. Open a pull request using the [Github
     interface](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request).
-11. Iterate on the pull request interface until all code quality checks are
+11. **Request reviewers** for your pull request (see "Assigning Reviewers" section below).
+12. Iterate on the pull request interface until all code quality checks are
     passed and the maintainer is happy with the contribution. You can simply
     change files and repeat step 7 - 9. Your pull request will automatically be
     updated and the maintainer notified.
-12. The maintainer will merge your changes into the `master` branch. You can now
+13. The maintainer will merge your changes into the `master` branch. You can now
     finish and delete your branch (if you want). For the next feature go back to
     3.
 
+
+## Assigning Reviewers
+
+Once you've opened a pull request, you should request reviews from appropriate team members. Here are the different ways to assign reviewers:
+
+### Method 1: GitHub Web Interface (Recommended)
+
+1. Navigate to your pull request on GitHub
+2. On the right sidebar, find the "Reviewers" section
+3. Click on the gear icon (⚙️) or "Reviewers" text
+4. Search for and select the team members you want to review your code
+5. Click outside the dropdown to confirm
+
+**Note:** You need write access to the repository to assign reviewers. If you're contributing from a fork, you can:
+- Request a reviewer in the PR description (e.g., "@username please review")
+- Comment on the PR asking for a review
+- Contact the maintainers to assign reviewers
+
+### Method 2: GitHub CLI
+
+If you have the [GitHub CLI](https://cli.github.com/) installed:
+
+```bash
+# Add a reviewer to your PR
+gh pr edit <PR-number> --add-reviewer <username>
+
+# Add multiple reviewers
+gh pr edit <PR-number> --add-reviewer user1,user2,user3
+
+# Add a team as reviewer
+gh pr edit <PR-number> --add-reviewer openhwgroup/core-v-mcu-team
+```
+
+### Method 3: GitHub API
+
+You can also use the GitHub API to request reviewers:
+
+```bash
+curl -X POST \
+  -H "Accept: application/vnd.github.v3+json" \
+  -H "Authorization: token YOUR_TOKEN" \
+  https://api.github.com/repos/openhwgroup/core-v-mcu/pulls/<PR-number>/requested_reviewers \
+  -d '{"reviewers":["username1","username2"]}'
+```
+
+### Who Should Review Your Code?
+
+- **For bug fixes**: Request review from the module maintainer or someone familiar with the affected code
+- **For new features**: Request review from core team members and domain experts
+- **For documentation**: Request review from documentation maintainers
+- **For large changes**: Consider requesting reviews from multiple team members
+
+### Review Expectations
+
+- Reviewers should respond within a reasonable timeframe (typically 2-3 business days)
+- Address all review comments before requesting re-review
+- Use "Re-request review" button after making changes to notify reviewers
+- Be respectful and constructive in all review discussions
 
 ## ECA and Signing Commits
 
